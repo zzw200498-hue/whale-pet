@@ -8,7 +8,7 @@ import * as THREE from 'three'
 
 const clamp = THREE.MathUtils.clamp
 const lerp = THREE.MathUtils.lerp
-const D2R = THREE.MathUtils.degToRad
+const D2R = THREE.MathUtils.DEG2RAD   // 1° = π/180（数值！勿用 degToRad 函数）
 
 export class MouseFollow {
   constructor (parts, winW, winH) {

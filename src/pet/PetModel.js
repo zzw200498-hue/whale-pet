@@ -17,9 +17,8 @@ const C = {
   white: 0xFFFFFF
 }
 
-const D2R = THREE.MathUtils.degToRad
-
 // MeshPhysicalMaterial：半透发光（需求 1）
+// 注意：透明模式在部分软件渲染/混合显卡下可能整片不显示，故用不透明 + 发光贴脸近似
 function mat (color, opts = {}) {
   return new THREE.MeshPhysicalMaterial({
     color,
@@ -27,8 +26,7 @@ function mat (color, opts = {}) {
     metalness: 0.05,
     clearcoat: 0.2,
     clearcoatRoughness: 0.3,
-    transparent: true,
-    opacity: 0.94,
+    transparent: false,
     depthWrite: true,
     emissive: 0x0D47A1,
     emissiveIntensity: 0.12,
